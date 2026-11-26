@@ -255,7 +255,7 @@ PluginComponent {
                     property bool preferBelow: (boxDelegate.y - height - 6) < 8
                     property real tagGlobalX: Math.min(
                         Math.max(8, boxDelegate.x),
-                        overlayWindow.width - width - 8
+                        Math.max(8, overlayWindow.width - width - 8)
                     )
                     property real tagGlobalY: {
                         const above = boxDelegate.y - height - 6;
