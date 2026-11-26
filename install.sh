@@ -105,7 +105,8 @@ else
         printf '  %d) %s\n' "$i" "${entry%%|*} (${entry#*|})"
         i=$((i + 1))
     done
-    read -rp "Select the monitor Visual Guide should capture [1]: " selection
+    # Read from the terminal (stdin is the piped installer script).
+    read -rp "Select the monitor Visual Guide should capture [1]: " selection < /dev/tty
     selection="${selection:-1}"
     if ! [[ "$selection" =~ ^[0-9]+$ ]] || [ "$selection" -lt 1 ] || [ "$selection" -gt "${#monitors[@]}" ]; then
         echo "Invalid selection" >&2
@@ -119,7 +120,7 @@ if [ -n "${NVIDIA_API_KEY:-}" ]; then
     key="$NVIDIA_API_KEY"
     echo "==> NVIDIA key taken from NVIDIA_API_KEY env"
 else
-    read -rsp "NVIDIA API key (input hidden): " key
+    read -rsp "NVIDIA API key (input hidden): " key < /dev/tty
     echo
 fi
 if [ -z "$key" ]; then
