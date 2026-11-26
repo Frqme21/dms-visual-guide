@@ -1,0 +1,15 @@
+{
+    "id": "visualGuide",
+    "name": "Visual Guide",
+    "description": "AI screen guidance with visual pointer tags",
+    "version": "1.0.0",
+    "author": "frqme",
+    "icon": "visibility",
+    "type": "widget",
+    "component": "./VisualGuideWidget.qml",
+    "requires_dms": ">=1.2.0",
+    "permissions": [
+        "settings_read"
+    ]
+}
+
